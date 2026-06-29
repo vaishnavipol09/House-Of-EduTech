@@ -16,6 +16,7 @@ connectDB();
 const app = express();
 
 
+
 const allowedOrigins = [
   "http://localhost:5173",
   "https://houseofedutech.vercel.app",
@@ -23,22 +24,13 @@ const allowedOrigins = [
 
 app.use(
   cors({
-    origin: function (origin, callback) {
-     
-      if (!origin) return callback(null, true);
-
-      if (allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error("Not allowed by CORS"));
-      }
-    },
-
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE"],
-
     credentials: true,
   })
 );
+
+
 
 app.use(
   express.json({
@@ -54,6 +46,7 @@ app.use("/api/ai", aiRoutes);
 
 app.get("/", (req, res) => {
   res.json({
+    success: true,
     message: "API running successfully 🚀",
   });
 });
@@ -62,17 +55,17 @@ app.get("/", (req, res) => {
 
 const server = http.createServer(app);
 
+// ================= Socket.IO =================
+
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins,
     methods: ["GET", "POST"],
     credentials: true,
   },
+
+  transports: ["websocket", "polling"],
 });
-
-
-// Socket.io
-
 
 io.on("connection", (socket) => {
   console.log("User connected:", socket.id);
@@ -87,7 +80,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
-    console.log("User disconnected");
+    console.log("User disconnected:", socket.id);
   });
 });
 
