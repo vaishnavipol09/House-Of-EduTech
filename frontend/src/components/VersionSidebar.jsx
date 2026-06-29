@@ -13,7 +13,7 @@ function VersionSidebar({ documentId, refreshEditor }) {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/documents/${documentId}/versions`,
+        `https://house-of-edutech.onrender.com/api/documents/${documentId}/versions`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -36,7 +36,7 @@ function VersionSidebar({ documentId, refreshEditor }) {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/documents/versions/${versionId}/restore`,
+        `https://house-of-edutech.onrender.com/api/documents/versions/${versionId}/restore`,
         {
           method: "PUT",
 

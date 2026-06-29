@@ -28,7 +28,7 @@ function DocumentEditor() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/documents/${id}`,
+        `https://house-of-edutech.onrender.com/api/documents/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -72,7 +72,7 @@ function DocumentEditor() {
       const queue = await getSyncQueue();
 
       for (const item of queue) {
-        await fetch(`http://localhost:5000/api/documents/${item.documentId}`, {
+        await fetch(`https://house-of-edutech.onrender.com/api/documents/${item.documentId}`, {
           method: "PUT",
 
           headers: {
@@ -139,7 +139,7 @@ function DocumentEditor() {
     try {
       const token = localStorage.getItem("token");
 
-      await fetch(`http://localhost:5000/api/documents/${id}`, {
+      await fetch(`https://house-of-edutech.onrender.com/api/documents/${id}`, {
         method: "PUT",
 
         headers: {
@@ -170,7 +170,7 @@ function DocumentEditor() {
 
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/ai/summary", {
+      const response = await fetch("https://house-of-edutech.onrender.com/api/ai/summary", {
         method: "POST",
 
         headers: {

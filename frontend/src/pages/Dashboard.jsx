@@ -13,7 +13,7 @@ function Dashboard() {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/documents", {
+      const response = await fetch("https://house-of-edutech.onrender.com/api/documents", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -35,7 +35,7 @@ function Dashboard() {
 
       const token = localStorage.getItem("token");
 
-      const response = await fetch("http://localhost:5000/api/documents", {
+      const response = await fetch("https://house-of-edutech.onrender.com/api/documents", {
         method: "POST",
 
         headers: {
